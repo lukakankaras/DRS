@@ -9,14 +9,16 @@ public class Receiver implements Runnable {
 
     Receiver(Connection connection) { this.connection = connection; }
 
+    private void receiveMessage(String tag, Delivery message) {
+    	String text = new String(message.getBody(), StandardCharsets.UTF_8);
+        System.out.println("[receiver] primio: " + text);
+    }
+    
     @Override
     public void run() {
         try {
             Channel channel = connection.createChannel();
-            channel.basicConsume(Main.QUEUE, true, (tag, message) -> {
-                String text = new String(message.getBody(), StandardCharsets.UTF_8);
-                System.out.println("[receiver] primio: " + text);
-            }, tag -> { });
+            channel.basicConsume(Main.QUEUE, true, this::receiveMessage, tag -> { });
         } catch (Exception e) {
             e.printStackTrace();
         }

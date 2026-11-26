@@ -12,7 +12,6 @@ public class Main {
         factory.setHost("localhost");
 
         try (Connection connection = factory.newConnection()) {
-
             try (Channel channel = connection.createChannel()) {
                 channel.exchangeDeclare(EXCHANGE, BuiltinExchangeType.DIRECT);
                 channel.queueDeclare(QUEUE, true, false, false, null);
